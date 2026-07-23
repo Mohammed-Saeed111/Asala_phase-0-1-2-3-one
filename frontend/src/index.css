@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { font-family: "Be Vietnam Pro", "Cairo", "Tajawal", system-ui, sans-serif; }
+  body { @apply bg-sand-light text-charcoal antialiased; }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 font-semibold transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed; }
+  .btn-primary { @apply btn bg-terracotta text-white hover:bg-terracotta-dark focus:ring-terracotta; }
+  .btn-trust { @apply btn bg-trustblue text-white hover:bg-trustblue-dark focus:ring-trustblue; }
+  .btn-outline { @apply btn border-2 border-terracotta text-terracotta bg-transparent hover:bg-terracotta-50 focus:ring-terracotta; }
+  .btn-ghost { @apply btn bg-transparent text-charcoal hover:bg-sand focus:ring-charcoal; }
+  .field-label { @apply block mb-1.5 text-sm font-semibold text-charcoal; }
+  .field-input { @apply w-full rounded-xl border border-sand-dark bg-white px-4 py-3 text-charcoal placeholder:text-charcoal-light/50 focus:border-trustblue focus:ring-2 focus:ring-trustblue/20 outline-none transition; }
+  .card { @apply bg-white rounded-xl2 shadow-card p-6; }
+}
+
+body.a11y-contrast { @apply bg-white text-black; }
+body.a11y-large { font-size: 1.15rem; }
+body.simple-mode { font-size: 1.18rem; }
+body.simple-mode .btn { @apply py-4 px-6 text-lg rounded-2xl; }
+body.simple-mode .field-input { @apply py-4 text-lg; }
+.speakable { cursor: pointer; }
+body.simple-mode .speakable:active { @apply ring-4 ring-trustblue/40 rounded-xl; }
+@keyframes softpulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+.is-speaking { animation: softpulse 0.9s ease-in-out infinite; }
+.bottom-nav-safe { padding-bottom: env(safe-area-inset-bottom, 0); }
